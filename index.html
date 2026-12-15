@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Window Playing · Vol. III</title>
+<style>
+*{box-sizing:border-box}body{height:100dvh;margin:0;background:radial-gradient(ellipse at 50% 45%,#455756,#202f32 68%,#111b1f);color:#faf4df;font:14px system-ui;user-select:none}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab;z-index:0}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2;pointer-events:none}header{top:4%}footer{bottom:4%;align-items:end}
+button,input{pointer-events:auto;cursor:pointer;accent-color:#f5c361}
+button{color:inherit;background:#142327bc;border:1px solid #ffffff40;padding:11px 14px;border-radius:6px;font:600 13px system-ui}
+button:hover,button:focus-visible{border-color:#f7ca70}button[aria-pressed=true]{background:#f5c361;color:#212729;border-color:transparent}
+nav,section{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center}
+small{font:600 11px monospace;letter-spacing:.16em;color:#f5c361;text-transform:uppercase}h1{font-size:clamp(23px,3vw,40px);letter-spacing:-.04em;margin:4px 0}p{font-size:12px;color:#d4dfdc;margin:5px 0}
+[hidden]{display:none!important}
+#actions button{border-color:#f5c36170;background:#192829}
+#actions button.running{background:#f5c361;color:#212729}
+#actions button:hover{border-color:#f5c361}
+canvas.pan{cursor:move}
+footer{flex-wrap:wrap;align-items:center}footer>div{max-width:260px}
+@media(max-width:1160px){
+ footer{flex-direction:column;gap:8px;bottom:2%;text-align:center}footer>div{max-width:none}
+ p{margin:3px 0}button{padding:11px 10px;font-size:12px}
+}
+@media(max-width:900px){
+ header{flex-direction:column;gap:8px;text-align:center;top:2%}
+ header section{position:absolute;right:0;top:0}
+ h1{font-size:clamp(16px,4.8vw,22px)}
+ header small{font-size:10px;letter-spacing:.11em}
+ nav{gap:3px}nav button{padding:11px clamp(4px,1.65vw,12px)}
+}
+@media(max-width:480px){
+ header,footer{left:2%;right:2%}
+ header{top:max(10px,env(safe-area-inset-top))}
+ footer{bottom:max(12px,env(safe-area-inset-bottom))}
+ nav{width:100%;display:grid;grid-template-columns:repeat(5,1fr) .72fr}
+ nav button{padding:11px 0;font-size:clamp(10px,3vw,12px)}
+ footer section{width:100%}footer button{padding:12px 6px;flex:1;font-size:clamp(11px,3vw,13px)}
+ #actions button{flex:auto}p{font-size:11px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ header,footer{left:2%;right:2%;flex-direction:row;gap:5px;align-items:center}
+ header{top:2%}footer{justify-content:center}h1{font-size:15px}
+ footer>div,header small{display:none}header section{position:static}
+ button,nav button{padding:9px 6px;font-size:11px}
+}
+</style>
+<header><div><small id="series"></small><h1 id="title"></h1></div><nav id="list"></nav><section><button id="lang"></button></section></header>
+<footer><div><small id="scale"></small><p id="hint"></p></div><section id="actions"><button id="can"></button><button id="gear"></button><button id="spin"></button></section><section><button id="pan"></button><button id="fit"></button><button id="mat"></button><button id="reset"></button></section></footer>
+<script src="three.min.js"></script><script src="kits.js"></script><script src="viewer.js"></script></html>
